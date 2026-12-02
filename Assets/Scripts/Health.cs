@@ -18,15 +18,19 @@ public class Health : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
+        Debug.Log("take damage " + gameObject.name);
         if (isDead || damage <= 0)
             return;
 
         currentHealth = Mathf.Max(0, currentHealth - damage);
 
+        Debug.Log("current health" + currentHealth);
+
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
 
         if (currentHealth <= 0)
         {
+            Debug.Log("health reached 0");
             Die();
         }
     }
@@ -43,10 +47,13 @@ public class Health : MonoBehaviour
 
     private void Die()
     {
+        
         if (isDead)
             return;
 
         isDead = true;
+        Debug.Log("take damage " + gameObject.name);
+        Debug.Log("die fuction call");
         OnDeath?.Invoke();
         Debug.Log(gameObject.name + " has died!");
         Destroy(gameObject);

@@ -6,9 +6,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float rotationSpeed = 10f;
 
     [SerializeField] private Transform cameraTransform;
+    [SerializeField] private Transform cameraTarget;
     [SerializeField] private float cameraDistance = 5f;
-    [SerializeField] private float cameraHeight = 2f;
-    [SerializeField] private float cameraSmoothSpeed = 10f;
+    [SerializeField] private float cameraSmoothTime = 0.02f;
     [SerializeField] private float mouseSensitivity = 0.15f;
     [SerializeField] private float cameraMin = -30f;
     [SerializeField] private float cameraMax = 70f;
@@ -25,6 +25,8 @@ public class PlayerController : MonoBehaviour
     private Rigidbody rb;
     private float cameraRotationx = 20f;
     private float cameraRotationy;
+
+    private Vector3 cameraVelocity;
 
 
     private bool isGrounded;
@@ -47,12 +49,16 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        MovePlayer();
-        CheckGround();
         HandleJump();
-        ApplyJumpPhysics();
         RotateCamera();
        
+    }
+
+    private void FixedUpdate()
+    {
+        MovePlayer();
+        ApplyJumpPhysics();
+        CheckGround();
     }
 
     private void LateUpdate()
@@ -64,15 +70,15 @@ public class PlayerController : MonoBehaviour
     {
         Vector2 input = playerInputController.MovementInputVector;
 
+        Quaternion cameraRotation = Quaternion.Euler(
+            0f,
+            cameraRotationy,
+            0f
+            );
+
         //Get camera direction
-        Vector3 Forward = cameraTransform.forward;
-        Vector3 right = cameraTransform.right;
-
-        Forward.y = 0f;
-        right.y = 0f;
-
-        Forward.Normalize();
-        right.Normalize();
+        Vector3 Forward = cameraRotation * Vector3.forward;
+        Vector3 right = cameraRotation * Vector3.right;
 
         Vector3 movement = (Forward * input.y + right * input.x).normalized;
 
@@ -86,10 +92,11 @@ public class PlayerController : MonoBehaviour
         if (movement.sqrMagnitude > 0.01f)
         {
             Quaternion targetRotation = Quaternion.LookRotation(movement);
-            transform.rotation = Quaternion.Slerp(
-                transform.rotation, 
+            rb.MoveRotation( Quaternion.Slerp(
+                rb.rotation, 
                 targetRotation, 
-                rotationSpeed * Time.deltaTime
+                rotationSpeed * Time.fixedDeltaTime
+                )
                 );
         }
     }
@@ -118,13 +125,13 @@ public class PlayerController : MonoBehaviour
 
     private void ApplyJumpPhysics()
     {
-        if (rb.linearVelocity.y < 0)
+        if (rb.linearVelocity.y < 0f)
         {
-            rb.linearVelocity += Vector3.up * Physics.gravity.y * (fallMultiplier - 1) * Time.deltaTime;
+            rb.linearVelocity += Vector3.up * Physics.gravity.y * (fallMultiplier - 1f) * Time.fixedDeltaTime;
         }
         else if (rb.linearVelocity.y > 0f)
         {
-            rb.linearVelocity += Vector3.up * Physics.gravity.y * (ascendMultiplier - 1) * Time.deltaTime;
+            rb.linearVelocity += Vector3.up * Physics.gravity.y * (ascendMultiplier - 1f) * Time.fixedDeltaTime;
         }
     }
 
@@ -136,7 +143,7 @@ public class PlayerController : MonoBehaviour
             0f
             );
 
-        Vector3 targetPosition = transform.position + Vector3.up * cameraHeight;
+        Vector3 targetPosition = cameraTarget.position;
 
         Vector3 cameraOffset = cameraRotation * new Vector3(
             0f,
@@ -146,13 +153,14 @@ public class PlayerController : MonoBehaviour
 
         Vector3 desiredPosition = targetPosition + cameraOffset;
 
-        cameraTransform.position = Vector3.Lerp(
+        cameraTransform.position = Vector3.SmoothDamp(
             cameraTransform.position, 
             desiredPosition, 
-            cameraSmoothSpeed * Time.deltaTime
+            ref cameraVelocity,
+            cameraSmoothTime
             );
 
-        Camera.main.transform.LookAt(targetPosition);
+        cameraTransform.rotation = cameraRotation;
     }
 
     private void RotateCamera()

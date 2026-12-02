@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 4567781527775775696}
   - component: {fileID: -3932988164176379239}
   - component: {fileID: 7796804877331917347}
+  - component: {fileID: 6732967815065755647}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Enemy
@@ -183,6 +184,19 @@ MonoBehaviour:
   attackRange: 2.5
   attackCooldown: 1.5
   damage: 10
+--- !u!114 &6732967815065755647
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1511878988737837174}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aaef8a832c26a4246900e9b86bf44c49, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyXP
+  XPReward: 10
 --- !u!1 &1951938338546675703
 GameObject:
   m_ObjectHideFlags: 0

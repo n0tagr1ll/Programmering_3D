@@ -51,21 +51,17 @@ public class EnemyMelee : MonoBehaviour
             }
         }
 
-        Debug.Log("New ENEMY IS ATTACKING");
+        
     }
 
     private void Attack()
     {
         if (playerHealth == null)
         {
-            Debug.LogError("player health is null");
             return;
         }
 
-        Debug.Log("player object: " + playerHealth.gameObject.name);
-        Debug.Log("health before damage: " + playerHealth.currentHealth);
-
         playerHealth.TakeDamage(damage);
-        Debug.Log("Enemy attack player for " + damage + " damage");
+        
     }
 }

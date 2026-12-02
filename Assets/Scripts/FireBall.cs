@@ -16,14 +16,20 @@ public class FireBall : MonoBehaviour
         transform.position += transform.forward * speed * Time.deltaTime;
     }
 
-    void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Enemy"))
-        {
-            Debug.Log("Fireball hit enemy");
+       Health enemyHealth = other.GetComponent<Health>();          
 
-            Destroy(other.gameObject);
-            Destroy(gameObject);
+            if (enemyHealth != null)
+            {
+            if (enemyHealth.CompareTag("Player"))
+                return;
+
+                Debug.Log("Fireball hit " +  enemyHealth.gameObject.name);
+                
+                enemyHealth.TakeDamage(damage);
+
+                Destroy(gameObject);
+            }
         }
     }
-}
