@@ -15,9 +15,10 @@ GameObject:
   - component: {fileID: 9175391505580852101}
   - component: {fileID: 4567781527775775696}
   - component: {fileID: -3932988164176379239}
+  - component: {fileID: 7796804877331917347}
   m_Layer: 0
   m_Name: Enemy
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -71,7 +72,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 251da97d74b3df04781ba62ea29224e3, type: 2}
+  - {fileID: 2100000, guid: 39889c092deaf224d817453958ae028c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -166,6 +167,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 50
+--- !u!114 &7796804877331917347
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1511878988737837174}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da7dbb3dae780604f8917749123fb51e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyMelee
+  playerHealth: {fileID: 0}
+  attackRange: 2.5
+  attackCooldown: 1.5
+  damage: 10
 --- !u!1 &1951938338546675703
 GameObject:
   m_ObjectHideFlags: 0

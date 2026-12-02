@@ -54,6 +54,6 @@ public class Health : MonoBehaviour
 
     public float GetHealthPercentage()
     {
-        return currentHealth;
+        return currentHealth / maxHealth;
     }
 }
