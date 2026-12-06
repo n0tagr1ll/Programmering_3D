@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: -3932988164176379239}
   - component: {fileID: 7796804877331917347}
   - component: {fileID: 6732967815065755647}
+  - component: {fileID: 8400241373941742322}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Enemy
@@ -197,6 +198,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyXP
   XPReward: 10
+--- !u!114 &8400241373941742322
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1511878988737837174}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d326aa79f9937484586c85d9d907ebea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyCoinDrop
+  coinPrefab: {fileID: 5386607215662289259, guid: 5478c865fec51c640879d45d660a71db, type: 3}
+  minCoins: 1
+  MaxCoins: 5
 --- !u!1 &1951938338546675703
 GameObject:
   m_ObjectHideFlags: 0
